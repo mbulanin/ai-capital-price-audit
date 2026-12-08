@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сверка двух товарных CSV-прайсов по артикулу: новые и исчезнувшие товары, изменения цен, повторяющиеся SKU. До 1000 строк суммарно, тестовая стоимость 990 ₽.">
+  <meta name="theme-color" content="#172439">
+  <title>Сверка двух прайсов по артикулам — AI Capital</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#142238;background:#f7f9fc}
+    *{box-sizing:border-box}
+    body{margin:0;line-height:1.55}
+    a{color:inherit}
+    .wrap{max-width:1020px;margin:auto;padding:0 24px}
+    header{background:#fff;border-bottom:1px solid #e1e8f0}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px}
+    .brand{font-weight:750;color:#164b82;letter-spacing:-.4px}
+    .badge{font-size:.77rem;border:1px solid #bfd4e6;background:#eef6ff;color:#26527a;padding:5px 10px;border-radius:20px}
+    main{padding-bottom:44px}
+    .hero{padding:68px 0 42px}
+    h1{max-width:790px;font-size:clamp(2rem,4.6vw,3.8rem);letter-spacing:-.04em;line-height:1.13;margin:0 0 20px}
+    .lead{max-width:740px;font-size:1.18rem;color:#536379;margin:0 0 28px}
+    .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#1568b6;color:#fff;font-weight:700;border-radius:12px;padding:15px 22px;min-height:48px}
+    .button:focus-visible, a:focus-visible{outline:3px solid #ecb23d;outline-offset:3px}
+    .hint{color:#65768a;font-size:.92rem}
+    .price{display:inline-flex;align-items:baseline;gap:8px;font-size:1.6rem;font-weight:700}
+    .price small{font-size:.82rem;font-weight:450;color:#718096}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .card{padding:23px;border:1px solid #e1e8f0;border-radius:18px;background:#fff}
+    .card strong{display:block;font-size:1.08rem;margin-bottom:8px}
+    .card p{margin:0;color:#586980}
+    section{margin-top:42px}
+    h2{font-size:clamp(1.35rem,2.4vw,2rem);letter-spacing:-.025em}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+    .note{padding:20px;border-radius:14px;background:#edf3f9;border:1px solid #d5e0ec;color:#40546a}
+    ul,ol{padding-left:22px}
+    li+li{margin-top:9px}
+    pre{background:#172439;color:#e4f1ff;overflow:auto;padding:19px;border-radius:13px;font-size:.86rem}
+    .muted{color:#67788d}
+    footer{border-top:1px solid #dce5ef;padding:30px 0;color:#6b7b8e;font-size:.87rem}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.hero{padding-top:40px}.grid,.two{grid-template-columns:1fr}.price{display:flex;width:100%}.wrap{padding:0 18px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">AI Capital <span class="badge">Тестовое предложение</span></div><div class="muted">Сверка CSV-прайсов</div></div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Покажу, что изменилось между двумя товарными прайсами</h1>
+    <p class="lead">Сравнение по артикулам (SKU): новые и исчезнувшие товары, изменения цен, дубли и спорные строки. Без ручного поиска по сотням позиций.</p>
+    <div class="row"><a class="button" href="https://t.me/AI_CAPITAL_TESTBOT?start=priceaudit" rel="noopener noreferrer">Уточнить заказ в Telegram</a><span class="price">990 ₽ <small>тестовая цена</small></span></div>
+    <p class="hint">Для первого обращения достаточно обезличенного примера 5–10 строк. Не присылайте логины, пароли и данные покупателей.</p>
+  </div>
+
+  <section aria-label="Что будет в отчёте">
+    <div class="grid">
+      <div class="card"><strong>Новые товары</strong><p>Позиции, которые появились во втором прайсе.</p></div>
+      <div class="card"><strong>Исчезнувшие товары</strong><p>Позиции, которые были в старом файле, но отсутствуют в новом.</p></div>
+      <div class="card"><strong>Изменения цен</strong><p>Только для однозначно сопоставленных SKU с корректными ценами.</p></div>
+      <div class="card"><strong>Дубли и спорные строки</strong><p>Повторы артикулов и конфликты без угадывания «правильной» цены.</p></div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div><h2>Что входит</h2><ul>
+      <li>Ровно два товарных файла в формате CSV; XLSX — после предварительной проверки структуры.</li>
+      <li>До <strong>1000 товарных строк суммарно</strong> в обоих прайсах.</li>
+      <li>Сопоставление по выбранной колонке SKU и сравнение одной колонки цены.</li>
+      <li>Отчёт об изменениях, дублях и спорных строках; одна правка в согласованных правилах.</li>
+    </ul></div>
+    <div><h2>Что не входит</h2><ul>
+      <li>Ручная чистка всего каталога, дополнение отсутствующих цен или товаров.</li>
+      <li>Интеграции с Ozon, Wildberries, 1С, API и постоянная синхронизация.</li>
+      <li>Автоматический выбор цены при дубликатах SKU.</li>
+      <li>Валютные пересчёты, нормализация артикулов по неоговорённым правилам.</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Как выглядит пример</h2>
+    <div class="two">
+      <div><p class="muted">Условные исходные строки:</p><pre>Старый прайс:
+SKU;Цена
+A-001;100
+B-002;250
+
+Новый прайс:
+SKU;Цена
+A-001;110
+C-003;400</pre></div>
+      <div><p class="muted">Понятный отчёт:</p><pre>A-001 — цена 100 → 110
+B-002 — позиция исчезла
+C-003 — новая позиция
+
+Повторяющиеся SKU
+отмечаются отдельно.</pre></div>
+    </div>
+    <p class="hint">Входящие файлы сохраняются без изменений; спорные случаи выносятся отдельно. Срок и способ безопасной передачи результатов согласуем до оформления заказа.</p>
+  </section>
+
+  <section class="two">
+    <div class="note"><h2>Как заказать</h2><ol>
+      <li>Напишите в Telegram-бот и укажите названия колонок артикула и цены.</li>
+      <li>Покажите обезличенный пример, чтобы подтвердить формат и объём.</li>
+      <li>Получите подтверждение сроков, условий и возможности выполнения.</li>
+      <li>После согласования — оформление заказа и выдача отчёта.</li>
+    </ol><a class="button" href="https://t.me/AI_CAPITAL_TESTBOT?start=priceaudit" rel="noopener noreferrer">Отправить запрос</a></div>
+    <div><h2>О данных и оплате</h2>
+      <p>AI Capital — экспериментальная услуга. Мы не принимаем оплату автоматически через этот сайт и не просим реквизиты банковских карт. Перед заказом отдельно согласовываем объём, срок, условия оплаты и способ передачи файлов.</p>
+      <p>Не отправляйте на предварительном этапе персональные данные ваших покупателей, пароли и конфиденциальные документы. Для уточнения задачи хватит обезличенного образца.</p>
+      <p class="muted">Сайт не использует аналитику, трекеры и формы для сбора персональных данных.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">AI Capital · Пилотная услуга по сверке прайсов · 2026. Коммерческие условия подтверждаются до начала работы.</div></footer>
+</body>
+</html>
