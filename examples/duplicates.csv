@@ -1,0 +1,3 @@
+﻿source,sku,rows,prices,price_conflict
+old,DUP,5|6,20|25,True
+new,DUP,5|6,20|30,True

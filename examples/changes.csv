@@ -1,0 +1,4 @@
+﻿change,sku,old_price,new_price,old_row,new_row
+price_changed,001-A,100,120,2,2
+removed,003-C,300,,4,
+added,004-D,,350,,4
