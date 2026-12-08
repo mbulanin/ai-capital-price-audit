@@ -1,0 +1,40 @@
+name: Запрос на сверку двух прайсов
+description: Кратко опишите задачу; не прикладывайте файлы с ценами, личными данными и секретами
+title: "[Запрос] Сверка прайсов"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Это публичная заявка, не заказ и не подтверждение оплаты. Не публикуйте приватные прайсы, пароли и персональные данные. Мы предварительно проверим возможность исполнения и согласуем безопасный канал связи до работы.
+  - type: dropdown
+    id: formats
+    attributes:
+      label: Форматы файлов
+      options:
+        - Два CSV
+        - CSV и XLSX
+        - Два XLSX
+        - Иное (требуется проверка)
+    validations:
+      required: true
+  - type: input
+    id: rows
+    attributes:
+      label: Примерное суммарное количество товарных строк
+      placeholder: Например, 450 + 420
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Что именно нужно сравнить
+      description: Укажите названия колонок SKU и цены и желаемый результат, не вставляя коммерческие данные
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Публичность заявки
+      options:
+        - label: Я понимаю, что GitHub Issue доступен всем и не буду публиковать закрытые данные
+          required: true
